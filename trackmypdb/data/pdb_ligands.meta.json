@@ -1,0 +1,26 @@
+{
+  "built": "2026-12-17 19:49 UTC",
+  "trackmypdb_version": "2.1.0",
+  "sources": [
+    "RCSB PDB coordinate files (mmCIF)",
+    "RCSB Chemical Component Dictionary"
+  ],
+  "structures_requested": 548,
+  "structures_failed": [
+    "8KR5"
+  ],
+  "rows": 4119,
+  "pdb_entries": 3124,
+  "distinct_ligands": 1418,
+  "rows_added_this_build": 620,
+  "filters": {
+    "solvent_ions_buffers_excluded": true,
+    "polymer_components_excluded": true,
+    "rows_without_smiles_excluded": true
+  },
+  "inputs": {
+    "pdb_csv": "kinase_pdb_entries.csv",
+    "column": "Kinase_PDB_ID"
+  },
+  "build_seconds": 85.5
+}

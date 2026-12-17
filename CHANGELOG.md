@@ -6,6 +6,12 @@ All notable changes to TrackMyPDB are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `scripts/build_ligand_db.py`, which rebuilds or extends the bundled ligand library from
+  the PDB (mmCIF coordinates + RCSB Chemical Component Dictionary) and writes a
+  `pdb_ligands.meta.json` provenance file with the build date, inputs, filters and counts.
+  Structures can be given as PDB IDs, a column of a CSV, or UniProt accessions.
+
 ### Changed
 - Renamed "Database Search" to **Quick Search** and "Full Pipeline" to **Target Search**;
   every page now has a one-line description and a collapsible "How to use" guide.

@@ -327,9 +327,12 @@ class HeteroatomExtractor:
 
     def _from_rcsb_sdf(self, code: str) -> str:
         try:
-            from rdkit import Chem
+            from rdkit import Chem, RDLogger
         except ImportError:
             return ""
+        # Deposited ideal-coordinate SDFs are often flagged 2D while carrying 3D
+        # coordinates; the resulting per-molecule warnings are noise here.
+        RDLogger.DisableLog("rdApp.*")
         r = self._get(RCSB_LIGAND_SDF_URL.format(code=code))
         if r.status_code != 200:
             return ""

@@ -121,6 +121,26 @@ works with any MCP client, such as Claude Desktop.
 | `Chains`, `Residue_Numbers`, `Copies`, `Atom_Count` | Where and how often it occurs in the entry |
 | `Tanimoto_Similarity` | Similarity to the query (0–1), in ranking results |
 
+## The bundled ligand library
+
+`trackmypdb/data/pdb_ligands.csv` is built from the PDB itself: structures are read from
+their mmCIF coordinates and each chemical component is resolved through the RCSB Chemical
+Component Dictionary. `scripts/build_ligand_db.py` rebuilds or extends it, so the library
+is reproducible and can be refreshed as the PDB grows:
+
+```bash
+# add every structure listed in a CSV column (e.g. a kinase-inhibitor list)
+python scripts/build_ligand_db.py --pdb-csv kinases.csv --column PDB_ID --merge
+
+# rebuild for a set of proteins
+python scripts/build_ligand_db.py --uniprot P00519 P37231 -o new_library.csv
+```
+
+Each build writes `pdb_ligands.meta.json` next to the CSV, recording the build date, the
+inputs, the filters applied and the resulting counts, so a publication can state exactly
+which build it used. By default water, ions, buffers, polymer-linking residues and
+components without SMILES are excluded (`--keep-solvent` and `--keep-all` keep them).
+
 ## Testing
 
 ```bash
